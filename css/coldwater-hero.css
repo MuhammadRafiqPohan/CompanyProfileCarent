@@ -222,3 +222,227 @@
   #beranda .coldwater-fog-canvas { display: none; }
 }
 
+/* Carent x Coldwater Fogged Glass Hero
+   The original Carent editorial layout remains intact; only the fog layer and
+   identity panel are enhanced. All selectors are scoped to the homepage hero. */
+
+#beranda.hero-section {
+  position: relative;
+  isolation: isolate;
+  min-height: max(760px, calc(100svh - 84px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vh, 6rem);
+  background: #022d15;
+  color: #f7f6f0;
+}
+#beranda.hero-section .hero-bg-img {
+  position: absolute;
+  z-index: -4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 52%;
+  filter: saturate(.86) contrast(1.04);
+  transform: scale(1.025);
+}
+#beranda.hero-section::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(1,39,19,.96) 0%, rgba(2,67,34,.88) 39%, rgba(2,54,28,.69) 68%, rgba(1,35,18,.72) 100%),
+    linear-gradient(0deg, rgba(0,28,13,.48), transparent 42%, rgba(0,24,11,.16));
+}
+#beranda.hero-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+#beranda .coldwater-fog-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .54;
+  mix-blend-mode: screen;
+}
+#beranda .coldwater-hero-grid {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 1480px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+}
+#beranda .hero-copy-col { max-width: 850px; }
+#beranda .hero-h1 {
+  max-width: 850px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.8rem, 4.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: #fffdf7;
+  text-shadow: 0 3px 28px rgba(0,0,0,.22);
+}
+#beranda .hero-h1 .coldwater-accent,
+#beranda .hero-h1 em {
+  color: #f5d96b;
+  font-style: normal;
+}
+#beranda .hero-summary {
+  max-width: 66ch;
+  color: rgba(247,246,240,.91);
+  font-size: clamp(.98rem, 1.05vw, 1.12rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+  text-shadow: 0 2px 16px rgba(0,0,0,.28);
+}
+#beranda .hero-replay-btn {
+  margin-top: .35rem;
+  color: #f5d96b;
+  border-bottom-color: rgba(245,217,107,.5);
+}
+#beranda .hero-replay-btn:hover { color: #fff2b6; }
+#beranda .hero-cta-row { gap: .9rem; }
+#beranda .hero-identity-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.35rem, 2.2vw, 2rem);
+  border: 1px solid rgba(245,217,107,.62);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(1,48,24,.78), rgba(0,35,17,.64));
+  box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+#beranda .hero-identity-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.10), transparent 36%);
+}
+#beranda .hero-qr-row,
+#beranda .hero-facts,
+#beranda .coldwater-panel-note { position: relative; z-index: 1; }
+#beranda .hero-qr-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0,1fr);
+  gap: 1.1rem;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+}
+#beranda .qr-frame {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d2b323;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+}
+#beranda .qr-frame svg { width: 82px; height: 82px; }
+#beranda .qr-title { margin: 0 0 .35rem; color: #f5d96b; font-weight: 700; }
+#beranda .qr-desc { margin: 0; color: rgba(247,246,240,.86); font-size: .92rem; line-height: 1.55; }
+#beranda .hero-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 1.5rem;
+  margin: 1.4rem 0 0;
+}
+#beranda .hero-facts > div { min-width: 0; }
+#beranda .hero-facts dt {
+  margin-bottom: .32rem;
+  color: #f5d96b;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#beranda .hero-facts dd {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(.95rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#beranda .coldwater-panel-note {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 1.35rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,.14);
+  color: rgba(247,246,240,.72);
+  font-size: .72rem;
+  letter-spacing: .025em;
+}
+#beranda .coldwater-live-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #f5d96b;
+  box-shadow: 0 0 0 4px rgba(245,217,107,.13), 0 0 14px rgba(245,217,107,.8);
+}
+#beranda .hero-cta-row a { position: relative; z-index: 2; }
+#beranda .hero-cta-row .btn-carent-gold { box-shadow: 0 8px 26px rgba(0,0,0,.16); }
+
+@media (max-width: 1050px) {
+  #beranda.hero-section { min-height: auto; padding-block: 5.5rem; }
+  #beranda .coldwater-hero-grid {
+    grid-template-columns: minmax(0,1fr) minmax(320px,.82fr);
+    gap: 2rem;
+  }
+  #beranda .hero-h1 { font-size: clamp(2.65rem, 5.2vw, 4.2rem); }
+}
+@media (max-width: 800px) {
+  #beranda.hero-section { padding-block: 4.5rem 3.5rem; }
+  #beranda .coldwater-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  #beranda .hero-copy-col { max-width: 760px; }
+  #beranda .hero-identity-panel { max-width: 620px; }
+  #beranda .hero-h1 { font-size: clamp(2.55rem, 8vw, 4.3rem); }
+  #beranda.hero-section::before {
+    background: linear-gradient(90deg, rgba(1,39,19,.93), rgba(2,58,29,.78)),
+                linear-gradient(0deg, rgba(0,28,13,.5), transparent);
+  }
+}
+@media (max-width: 520px) {
+  #beranda.hero-section { padding-block: 3.25rem 2.75rem; }
+  #beranda .coldwater-hero-grid { width: min(100% - 1.5rem, 1480px); }
+  #beranda .hero-h1 { font-size: clamp(2.2rem, 10vw, 3.25rem); }
+  #beranda .hero-summary { font-size: .94rem; line-height: 1.75; }
+  #beranda .hero-cta-row { align-items: stretch; flex-direction: column; }
+  #beranda .hero-cta-row a { width: 100%; justify-content: center; }
+  #beranda .hero-identity-panel { padding: 1.15rem; border-radius: 17px; }
+  #beranda .hero-qr-row { grid-template-columns: 82px minmax(0,1fr); gap: .85rem; }
+  #beranda .qr-frame { width: 82px; height: 82px; border-radius: 9px; }
+  #beranda .qr-frame svg { width: 66px; height: 66px; }
+  #beranda .qr-desc { font-size: .8rem; }
+  #beranda .hero-facts { gap: 1rem; }
+  #beranda .hero-facts dd { font-size: .88rem; }
+  #beranda .coldwater-panel-note { font-size: .66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #beranda .coldwater-fog-canvas { display: none; }
+}
+

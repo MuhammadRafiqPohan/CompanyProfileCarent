@@ -1,0 +1,121 @@
+/* Carent motion effects: parallax journey, particle portrait, velocity skew */
+.carent-parallax-section{position:relative;isolation:isolate;min-height:clamp(560px,76vw,790px);display:flex;align-items:center;overflow:hidden;padding-block:clamp(5rem,9vw,8rem);background:#032d19;color:#fff}
+.carent-parallax-scene{position:absolute;z-index:-1;inset:-10% 0;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.carent-parallax-scene:before{content:"";position:absolute;inset:0;background:url("../images/carent-parallax-road.webp") center 56%/cover no-repeat;transform:scale(1.08);filter:saturate(.94)}
+.parallax-layer{position:absolute;inset:-2%;background:url("../images/carent-parallax-road.webp") center/cover no-repeat;will-change:transform}
+.parallax-layer-back{opacity:.34;background-position:center 24%;filter:blur(1px) saturate(.9);transform:scale(1.13)}
+.parallax-layer-mid{opacity:.38;background-position:center 55%;transform:scale(1.08);mask-image:linear-gradient(to bottom,transparent 0%,#000 28%,#000 78%,transparent 100%)}
+.parallax-layer-front{opacity:.24;background-position:center 88%;transform:scale(1.1);mask-image:linear-gradient(to bottom,transparent 52%,#000 76%)}
+.parallax-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,35,18,.95),rgba(1,43,22,.82) 38%,rgba(1,39,20,.32) 76%,rgba(1,34,17,.44)),linear-gradient(0deg,rgba(1,29,15,.55),transparent 55%)}
+.carent-parallax-content{position:relative;z-index:2;max-width:1380px}
+.carent-parallax-content .section-kicker{color:#f4d65f}
+.carent-parallax-content h2{max-width:790px;margin:.4rem 0 1.1rem;color:#fffdf7;font:700 clamp(2.55rem,5.4vw,5rem)/1.06 "Fraunces",Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.carent-parallax-content h2 span{color:#f4d65f}
+.carent-parallax-content>p:not(.section-kicker){max-width:600px;margin-bottom:1.7rem;color:rgba(255,255,255,.84);line-height:1.8}
+.parallax-scroll-cue{position:absolute;z-index:2;right:clamp(1.25rem,4vw,4rem);bottom:2.3rem;display:flex;align-items:center;gap:.7rem;color:rgba(255,255,255,.72);font:500 .65rem/1 "JetBrains Mono",monospace;letter-spacing:.16em}
+.parallax-scroll-cue span{width:38px;height:1px;background:#f4d65f}
+.app-showcase-media{position:relative;isolation:isolate;background:#001d0d;min-height:260px}
+.app-showcase-media .particle-source-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:saturate(1.15)}
+.app-showcase-media .carent-particle-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.particle-image-caption{position:absolute;z-index:2;left:1rem;bottom:.85rem;display:inline-flex;align-items:center;gap:.55rem;padding:.48rem .68rem;border:1px solid rgba(235,207,70,.32);border-radius:999px;background:rgba(0,25,12,.62);color:rgba(255,255,255,.82);font:500 .58rem/1 "JetBrains Mono",monospace;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.particle-status-dot{width:6px;height:6px;border-radius:50%;background:#e8cb3f;box-shadow:0 0 10px #e8cb3f}
+.velocity-section{position:relative;isolation:isolate;overflow:hidden;background:#01210f}
+.velocity-art-layer{position:absolute;z-index:0;inset:-8% -5%;overflow:hidden;pointer-events:none;transform:translate3d(0,0,0);transform-origin:50% 50%;will-change:transform}
+.velocity-art-image{position:absolute;inset:0;background:url("../images/carent-velocity-skew.webp") center/cover no-repeat;opacity:.34;transform:scale(1.08)}
+.velocity-art-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,25,12,.94),rgba(0,34,16,.76) 54%,rgba(0,25,12,.88)),linear-gradient(0deg,rgba(0,20,9,.35),transparent)}
+.velocity-section .spotlight-glow{z-index:1}
+.velocity-section .spotlight-inner,.velocity-section .spotlight-grid,.velocity-section .section-head-split{position:relative;z-index:2}
+.velocity-section .spotlight-grid{background:rgba(0,25,12,.28)}
+@media(max-width:760px){.carent-parallax-section{min-height:620px}.carent-parallax-scene{inset:-4% 0}.parallax-layer-back,.parallax-layer-mid,.parallax-layer-front{opacity:.18}.parallax-vignette{background:linear-gradient(90deg,rgba(1,35,18,.88),rgba(1,43,22,.62)),linear-gradient(0deg,rgba(1,29,15,.65),transparent)}.parallax-scroll-cue{display:none}.app-showcase-media{min-height:220px}.velocity-art-layer{inset:-3%}}
+@media(prefers-reduced-motion:reduce){.carent-parallax-scene,.parallax-layer,.velocity-art-layer,.velocity-art-image{transform:none!important}}
+
+
+/* FIX: Particle Portrait */
+.app-showcase-media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 260px;
+  aspect-ratio: 16 / 9;
+  background: #001d0d;
+}
+
+.app-showcase-media .particle-source-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.app-showcase-media .carent-particle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+/* FIX: Parallax */
+.carent-parallax-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  background: #032d19;
+}
+
+.carent-parallax-scene {
+  position: absolute;
+  z-index: 0;
+  inset: -15% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: -5%;
+  background-image: url("../images/carent-parallax-road.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.parallax-layer-back {
+  z-index: 0;
+  opacity: 0.38;
+}
+
+.parallax-layer-mid {
+  z-index: 1;
+  opacity: 0.45;
+}
+
+.parallax-layer-front {
+  z-index: 2;
+  opacity: 0.30;
+}
+
+.parallax-vignette {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(1, 35, 18, 0.92),
+      rgba(1, 43, 22, 0.65) 55%,
+      rgba(1, 34, 17, 0.35)
+    );
+}
+
+.carent-parallax-content {
+  position: relative;
+  z-index: 4;
+}

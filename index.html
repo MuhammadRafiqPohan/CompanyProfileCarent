@@ -32,8 +32,10 @@
 
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/coldwater-hero.css" />
+    <link rel="stylesheet" href="css/carent-motion-effects.css" />
     <script src="js/app.js" defer></script>
     <script src="js/coldwater-hero.js" defer></script>
+    <script src="js/carent-motion-effects.js" defer></script>
   </head>
 
   <body>
@@ -150,6 +152,9 @@
                 <span class="sr-only">Banyak pilihan mobil dari mitra rental terpercaya, dalam satu aplikasi.</span>
                 <span id="split-flap-board" class="split-flap-board" aria-hidden="true">Banyak pilihan mobil dari mitra rental terpercaya, dalam satu aplikasi.</span>
               </h1>
+              <button type="button" id="flap-replay-btn" class="hero-replay-btn coldwater-replay-btn">
+                Putar ulang animasi teks
+              </button>
             </div>
 
             <p class="hero-summary">
@@ -346,13 +351,16 @@
           <div class="app-showcase">
             <div class="app-showcase-media">
               <img
-                src="images/tech-cockpit.jpg"
-                alt="Penggunaan aplikasi digital Carent di dalam kabin kendaraan modern"
-                width="1344"
-                height="756"
-                loading="lazy"
-              />
-            </div>
+                  src="images/carent-particle-portrait.webp"
+                  class="particle-source-image"
+                  alt="Particle portrait interior kendaraan pintar"
+              >
+              <canvas class="carent-particle-canvas"></canvas>
+              <div class="particle-image-caption">
+                  <span class="particle-status-dot"></span>
+                  SMART MOBILITY EXPERIENCE
+              </div>
+          </div>
             <div>
               <p class="showcase-eyebrow">Fitur Unggulan Aplikasi Carent</p>
               <h3 class="font-serif-display showcase-heading">
@@ -546,7 +554,11 @@
         </div>
       </section>
 
-      <section id="keunggulan" class="section-band spotlight-section">
+      <section id="keunggulan" class="section-band spotlight-section velocity-section">
+        <div class="velocity-art-layer">
+            <div class="velocity-art-image"></div>
+            <div class="velocity-art-shade"></div>
+        </div>
         <div class="spotlight-glow" aria-hidden="true"></div>
 
         <div class="container spotlight-inner">
