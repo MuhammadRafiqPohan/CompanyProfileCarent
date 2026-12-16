@@ -19,13 +19,11 @@
 .app-showcase-media .carent-particle-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .particle-image-caption{position:absolute;z-index:2;left:1rem;bottom:.85rem;display:inline-flex;align-items:center;gap:.55rem;padding:.48rem .68rem;border:1px solid rgba(235,207,70,.32);border-radius:999px;background:rgba(0,25,12,.62);color:rgba(255,255,255,.82);font:500 .58rem/1 "JetBrains Mono",monospace;letter-spacing:.12em;backdrop-filter:blur(8px)}
 .particle-status-dot{width:6px;height:6px;border-radius:50%;background:#e8cb3f;box-shadow:0 0 10px #e8cb3f}
-.velocity-section{position:relative;isolation:isolate;overflow:hidden;background:#01210f}
+.velocity-section{position:relative;isolation:isolate;overflow:hidden;background:#035528}
 .velocity-art-layer{position:absolute;z-index:0;inset:-8% -5%;overflow:hidden;pointer-events:none;transform:translate3d(0,0,0);transform-origin:50% 50%;will-change:transform}
-.velocity-art-image{position:absolute;inset:0;background:url("../images/carent-velocity-skew.webp") center/cover no-repeat;opacity:.34;transform:scale(1.08)}
-.velocity-art-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,25,12,.94),rgba(0,34,16,.76) 54%,rgba(0,25,12,.88)),linear-gradient(0deg,rgba(0,20,9,.35),transparent)}
-.velocity-section .spotlight-glow{z-index:1}
-.velocity-section .spotlight-inner,.velocity-section .spotlight-grid,.velocity-section .section-head-split{position:relative;z-index:2}
-.velocity-section .spotlight-grid{background:rgba(0,25,12,.28)}
+.velocity-art-image{position:absolute;inset:0;background:url("../images/carent-velocity-skew.webp") center/cover no-repeat;opacity:.22;transform:scale(1.08);mix-blend-mode:luminosity}
+.velocity-art-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,85,40,.92),rgba(3,85,40,.80) 54%,rgba(2,62,29,.90)),linear-gradient(0deg,rgba(2,56,26,.45),transparent)}
+.velocity-section .spotlight-inner,.velocity-section .section-head-split{position:relative;z-index:2}
 @media(max-width:760px){.carent-parallax-section{min-height:620px}.carent-parallax-scene{inset:-4% 0}.parallax-layer-back,.parallax-layer-mid,.parallax-layer-front{opacity:.18}.parallax-vignette{background:linear-gradient(90deg,rgba(1,35,18,.88),rgba(1,43,22,.62)),linear-gradient(0deg,rgba(1,29,15,.65),transparent)}.parallax-scroll-cue{display:none}.app-showcase-media{min-height:220px}.velocity-art-layer{inset:-3%}}
 @media(prefers-reduced-motion:reduce){.carent-parallax-scene,.parallax-layer,.velocity-art-layer,.velocity-art-image{transform:none!important}}
 

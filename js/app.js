@@ -2,6 +2,18 @@
   'use strict';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+  const PAGE_META = {
+    beranda: { file: 'index.html', label: 'Beranda' },
+    tentang: { file: 'tentang.html', label: 'Tentang Perusahaan' },
+    layanan: { file: 'layanan.html', label: 'Produk & Layanan' },
+    legalitas: { file: 'legalitas.html', label: 'Legalitas' },
+    mitra: { file: 'mitra.html', label: 'Gabung Jadi Mitra' },
+    roadmap: { file: 'roadmap.html', label: 'Roadmap' },
+    berita: { file: 'berita.html', label: 'Berita & Informasi' },
+    kontak: { file: 'kontak.html', label: 'Kontak' },
+  };
 
   const ECOSYSTEM_LAYERS = [
     {
@@ -36,17 +48,33 @@
     },
   ];
 
-  const ADVANTAGES = [
-    'Beroperasi di bawah badan hukum yang sah dan terpercaya (PT Dwide Cipta Digital).',
-    'Mengutamakan kepentingan serta kenyamanan mitra dan pelanggan.',
-    'Sistem marketplace yang mudah digunakan dan dapat diakses kapan saja.',
-    'Harga yang fleksibel, kompetitif, dan transparan.',
-    'Proses pemesanan yang terstruktur dan terdokumentasi secara digital.',
-    'Mendukung digitalisasi usaha rental mobil skala kecil, menengah, maupun besar.',
-    'Memiliki identitas merek (brand) yang profesional dan terpercaya.',
-    'Fokus pada pengembangan kemitraan yang berkelanjutan.',
-    'Potensi pengembangan pasar yang luas seiring meningkatnya kebutuhan transportasi digital.',
-    'Memberikan solusi yang lebih aman dibandingkan transaksi rental konvensional yang tidak terintegrasi sistem.',
+  // Condensed from 10 pillars into 5 cohesive pillars preserving all original meaning
+  const ADVANTAGE_PILLARS = [
+    {
+      num: '01',
+      title: 'Badan Hukum Sah & Identitas Profesional',
+      desc: 'Beroperasi secara resmi di bawah PT Dwide Cipta Digital dengan identitas merek profesional yang menjamin kepastian hukum bagi mitra dan pelanggan.',
+    },
+    {
+      num: '02',
+      title: 'Marketplace Digital 24/7 yang Terstruktur',
+      desc: 'Sistem aplikasi yang mudah diakses kapan saja dengan alur pemesanan terstruktur dan terdokumentasi secara digital.',
+    },
+    {
+      num: '03',
+      title: 'Harga Transparan & Transaksi Lebih Aman',
+      desc: 'Tarif sewa fleksibel, kompetitif, dan tampil jelas di awal untuk menggantikan risiko transaksi konvensional yang tidak terintegrasi sistem.',
+    },
+    {
+      num: '04',
+      title: 'Kenyamanan Pelanggan & Pemberdayaan Mitra UMKM',
+      desc: 'Mengutamakan kepentingan pelanggan sekaligus mendorong digitalisasi usaha rental mobil skala kecil, menengah, hingga besar.',
+    },
+    {
+      num: '05',
+      title: 'Kemitraan Berkelanjutan & Jangkauan Pasar Luas',
+      desc: 'Berfokus pada pertumbuhan kemitraan jangka panjang seiring meningkatnya kebutuhan layanan transportasi digital.',
+    },
   ];
 
   const NEWS_ITEMS = [
@@ -88,7 +116,7 @@
         'Pemilik armada rental dapat mendaftar lewat WhatsApp Admin Mitra untuk mendapatkan formulir verifikasi dan akun login Aplikasi Mitra.',
       paragraphs: [
         'Untuk menjaga kualitas kendaraan modern yang terawat dan aman bagi penumpang, setiap calon mitra melewati proses verifikasi langsung bersama tim Carent.',
-        'Calon mitra cukup menghubungi Admin Mitra melalui tombol WhatsApp pada bagian Gabung Jadi Mitra. Admin akan mengirimkan formulir pendaftaran yang perlu dilengkapi beserta data kendaraan.',
+        'Calon mitra cukup menghubungi Admin Mitra melalui tombol WhatsApp pada halaman Gabung Jadi Mitra. Admin akan mengirimkan formulir pendaftaran yang perlu dilengkapi beserta data kendaraan.',
         'Setelah verifikasi selesai, tim Carent mengirimkan email dan kata sandi login Aplikasi Mitra agar mitra dapat langsung menerima pesanan secara digital.',
       ],
     },
@@ -107,6 +135,155 @@
   function buildWhatsappUrl(message) {
     const clean = (message || '').trim() || WA_TEMPLATES.mitra;
     return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(clean)}`;
+  }
+
+  function resolvePageKeyFromHref(href) {
+    if (!href) return null;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return null;
+      const pathname = url.pathname.replace(/\/+$/, '');
+      const filename = pathname.split('/').pop() || 'index.html';
+      for (const [key, meta] of Object.entries(PAGE_META)) {
+        if (meta.file === filename) return key;
+      }
+      if (pathname === '' || filename === '') return 'beranda';
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  /* =========================================================
+     1. PER-PAGE TRANSITION ENGINE (8 Distinct Transitions)
+  ========================================================= */
+  function initPageTransitions() {
+    const currentPage = document.body.dataset.page || 'beranda';
+    const layer = document.createElement('div');
+    layer.id = 'carent-transition-layer';
+    layer.className = 'carent-transition-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = `
+      <div class="carent-t-panel carent-t-primary"></div>
+      <div class="carent-t-panel carent-t-left"></div>
+      <div class="carent-t-panel carent-t-right"></div>
+      <div class="carent-t-panel carent-t-top"></div>
+      <div class="carent-t-panel carent-t-bottom"></div>
+      <div class="carent-t-panel carent-t-band" data-band="0"></div>
+      <div class="carent-t-panel carent-t-band" data-band="1"></div>
+      <div class="carent-t-panel carent-t-band" data-band="2"></div>
+      <div class="carent-t-panel carent-t-band" data-band="3"></div>
+      <div class="carent-t-badge" id="carent-t-badge"></div>
+    `;
+    document.body.appendChild(layer);
+
+    const badge = layer.querySelector('#carent-t-badge');
+    let enterTimer = null;
+    let leaveTimer = null;
+
+    const resetLayer = () => {
+      if (enterTimer) clearTimeout(enterTimer);
+      if (leaveTimer) clearTimeout(leaveTimer);
+      layer.classList.remove('is-active', 'is-entering', 'is-leaving');
+      layer.removeAttribute('data-tx');
+      if (badge) badge.textContent = '';
+    };
+
+    const playEnterTransition = (txKey) => {
+      if (reducedMotion || !PAGE_META[txKey]) {
+        resetLayer();
+        return;
+      }
+      layer.setAttribute('data-tx', txKey);
+      layer.classList.remove('is-leaving');
+      layer.classList.add('is-active', 'is-entering');
+      const duration = txKey === 'mitra' ? 540 : 480;
+      enterTimer = window.setTimeout(resetLayer, duration);
+    };
+
+    try {
+      const pending = window.sessionStorage.getItem('carent_tx_pending');
+      if (pending) {
+        window.sessionStorage.removeItem('carent_tx_pending');
+        playEnterTransition(pending);
+      }
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        resetLayer();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = event.target.closest('a[href]');
+      if (!anchor) return;
+      if (anchor.hasAttribute('download')) return;
+      if (anchor.target && anchor.target !== '_self') return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      const targetUrl = new URL(anchor.href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+
+      const samePath =
+        targetUrl.pathname.replace(/\/+$/, '') === window.location.pathname.replace(/\/+$/, '');
+      if (samePath && targetUrl.hash) {
+        return;
+      }
+
+      const destKey = resolvePageKeyFromHref(anchor.href);
+      if (!destKey || reducedMotion) return;
+
+      event.preventDefault();
+
+      const txKey = destKey !== currentPage ? destKey : currentPage;
+      const meta = PAGE_META[txKey];
+      if (badge && meta) {
+        badge.textContent = meta.label;
+      }
+
+      try {
+        window.sessionStorage.setItem('carent_tx_pending', txKey);
+      } catch {
+        // Proceed without storage
+      }
+
+      layer.setAttribute('data-tx', txKey);
+      layer.classList.remove('is-entering');
+      layer.classList.add('is-active', 'is-leaving');
+
+      const delay = txKey === 'mitra' ? 430 : 370;
+      leaveTimer = window.setTimeout(() => {
+        window.location.href = targetUrl.href;
+      }, delay);
+    });
+  }
+
+  /* =========================================================
+     2. ACTIVE PAGE NAV & MOBILE MENU
+  ========================================================= */
+  function initActivePageNav() {
+    const currentPage = document.body.dataset.page || 'beranda';
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-nav]'));
+
+    navLinks.forEach((link) => {
+      const match = link.dataset.nav === currentPage;
+      link.classList.toggle('is-active', match);
+      if (match) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
   }
 
   function initMobileMenu() {
@@ -151,42 +328,11 @@
     });
   }
 
-  function initSectionNavObserver() {
-    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-nav]'));
-    const sectionIds = ['beranda', 'tentang', 'layanan', 'keunggulan', 'legalitas', 'mitra', 'roadmap', 'berita', 'kontak'];
-
-    const setActive = (id) => {
-      navLinks.forEach((link) => {
-        const match = link.dataset.nav === id;
-        link.classList.toggle('is-active', match);
-        if (match) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-  }
-
+  /* =========================================================
+     3. SPLIT-FLAP HERO HEADLINE (Beranda)
+  ========================================================= */
   function initSplitFlap() {
     const board = document.getElementById('split-flap-board');
-    const replayBtn = document.getElementById('flap-replay-btn');
     if (!board) return;
 
     const targetSentence = 'Banyak pilihan mobil dari mitra rental terpercaya, dalam satu aplikasi.';
@@ -199,7 +345,6 @@
     const words = targetSentence.split(' ');
     const accentStartIdx = Math.max(0, words.length - 3);
 
-    // Group characters by word so responsive wrapping never splits a word mid-scramble
     words.forEach((word, wordIdx) => {
       const wordSpan = document.createElement('span');
       wordSpan.className = wordIdx >= accentStartIdx ? 'flap-word is-accent' : 'flap-word';
@@ -274,22 +419,225 @@
     };
 
     playScramble();
-
-    if (replayBtn) {
-      replayBtn.addEventListener('click', playScramble);
-    }
   }
 
+  /* =========================================================
+     4. INVERTED CIRCULAR CURSOR SPOTLIGHT (Beranda Keunggulan)
+  ========================================================= */
+  function createPillarElement(pillar, idx, isInteractive) {
+    const item = document.createElement('article');
+    item.className = idx === 0 ? 'spotlight-pillar is-lead' : 'spotlight-pillar';
+    if (!isInteractive) {
+      item.setAttribute('aria-hidden', 'true');
+    }
+
+    const num = document.createElement('span');
+    num.className = 'spotlight-num font-mono-code';
+    num.textContent = pillar.num;
+
+    const body = document.createElement('div');
+    body.className = 'spotlight-pillar-body';
+
+    const title = document.createElement('h3');
+    title.className = 'spotlight-pillar-title';
+    title.textContent = pillar.title;
+
+    const desc = document.createElement('p');
+    desc.className = 'spotlight-pillar-desc';
+    desc.textContent = pillar.desc;
+
+    body.appendChild(title);
+    body.appendChild(desc);
+    item.appendChild(num);
+    item.appendChild(body);
+    return item;
+  }
+
+  function initSpotlightSection() {
+    const section = document.getElementById('keunggulan');
+    const baseGrid = document.getElementById('spotlight-grid-base');
+    const invertGrid = document.getElementById('spotlight-grid-invert');
+    if (!section || !baseGrid || !invertGrid) return;
+
+    baseGrid.innerHTML = '';
+    invertGrid.innerHTML = '';
+
+    ADVANTAGE_PILLARS.forEach((pillar, idx) => {
+      baseGrid.appendChild(createPillarElement(pillar, idx, true));
+      invertGrid.appendChild(createPillarElement(pillar, idx, false));
+    });
+
+    if (reducedMotion) return;
+
+    let raf = 0;
+    let isActive = false;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let targetR = 0;
+    let currentR = 0;
+
+    const DESKTOP_RADIUS = 155;
+    const TOUCH_RADIUS = 125;
+
+    const tick = () => {
+      raf = 0;
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      currentR += (targetR - currentR) * 0.18;
+
+      section.style.setProperty('--spot-x', `${currentX.toFixed(1)}px`);
+      section.style.setProperty('--spot-y', `${currentY.toFixed(1)}px`);
+      section.style.setProperty('--spot-r', `${Math.max(0, currentR).toFixed(1)}px`);
+
+      const moving =
+        Math.abs(targetX - currentX) > 0.35 ||
+        Math.abs(targetY - currentY) > 0.35 ||
+        Math.abs(targetR - currentR) > 0.35;
+
+      if (moving) {
+        raf = window.requestAnimationFrame(tick);
+      } else if (targetR === 0) {
+        section.classList.remove('is-spotlight-active');
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!raf) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const updateTargetFromEvent = (event, radius) => {
+      const rect = section.getBoundingClientRect();
+      targetX = event.clientX - rect.left;
+      targetY = event.clientY - rect.top;
+      if (!isActive) {
+        currentX = targetX;
+        currentY = targetY;
+        isActive = true;
+      }
+      targetR = radius;
+      section.classList.add('is-spotlight-active');
+      scheduleTick();
+    };
+
+    section.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') {
+        updateTargetFromEvent(event, DESKTOP_RADIUS);
+      }
+    });
+
+    section.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse') {
+        updateTargetFromEvent(event, DESKTOP_RADIUS);
+      }
+    });
+
+    section.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') {
+        isActive = false;
+        targetR = 0;
+        scheduleTick();
+      }
+    });
+
+    // Tap fallback on touch devices so mobile users can also inspect the inverted circle
+    section.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse') {
+        if (targetR > 0) {
+          isActive = false;
+          targetR = 0;
+        } else {
+          updateTargetFromEvent(event, TOUCH_RADIUS);
+        }
+        scheduleTick();
+      }
+    });
+  }
+
+  /* =========================================================
+     5. SCROLL-DRIVEN ANATOMY BOOK EXPLODED VIEW (Layanan)
+  ========================================================= */
   function initExplodedView() {
+    const zone = document.getElementById('anatomy-scroll-zone');
     const stack = document.getElementById('exploded-stack');
     const toggleBtn = document.getElementById('exploded-toggle-btn');
+    const pctLabel = document.getElementById('anatomy-progress-pct');
+    const stateLabel = document.getElementById('anatomy-state-label');
     const layerBtns = Array.from(document.querySelectorAll('.exploded-layer[data-layer]'));
+    const callouts = Array.from(document.querySelectorAll('.anatomy-callout'));
     const titleEl = document.getElementById('layer-detail-title');
     const descEl = document.getElementById('layer-detail-desc');
     const pointsEl = document.getElementById('layer-detail-points');
-    if (!stack || !titleEl || !descEl || !pointsEl) return;
+    if (!zone || !stack || !titleEl || !descEl || !pointsEl) return;
 
-    let isExploded = true;
+    let manualOverride = null; // null = scroll-driven, 0 = assembled, 1 = exploded
+    let raf = 0;
+
+    const applyProgress = (progress) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      zone.style.setProperty('--explode-progress', clamped.toFixed(3));
+      const pct = Math.round(clamped * 100);
+
+      if (pctLabel) {
+        pctLabel.textContent = `${pct}%`;
+      }
+
+      if (stateLabel) {
+        if (pct < 18) {
+          stateLabel.textContent = '---';
+        } else if (pct < 82) {
+          stateLabel.textContent = '---------';
+        } else {
+          stateLabel.textContent = '---------------';
+        }
+      }
+
+      if (toggleBtn) {
+        const exploded = clamped >= 0.5;
+        toggleBtn.setAttribute('aria-pressed', String(exploded));
+        toggleBtn.textContent = exploded
+          ? 'Assembled'
+          : 'Exploded View';
+      }
+    };
+
+    const computeScrollProgress = () => {
+      if (reducedMotion) {
+        applyProgress(1);
+        return;
+      }
+
+      if (manualOverride !== null) {
+        applyProgress(manualOverride);
+        return;
+      }
+
+      const rect = zone.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.8;
+      const travel = Math.max(240, Math.min(460, rect.height * 0.42));
+      const raw = (startY - rect.top) / travel;
+      applyProgress(raw);
+    };
+
+    const onScroll = () => {
+      if (manualOverride !== null) {
+        // Release manual lock once user scrolls meaningfully through the section
+        manualOverride = null;
+        stack.classList.remove('is-manual-snap');
+        layerBtns.forEach((b) => b.classList.remove('is-manual-snap'));
+        callouts.forEach((c) => c.classList.remove('is-manual-snap'));
+      }
+      if (!raf) {
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          computeScrollProgress();
+        });
+      }
+    };
 
     const selectLayer = (idx) => {
       const data = ECOSYSTEM_LAYERS[idx];
@@ -324,50 +672,181 @@
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
-        isExploded = !isExploded;
-        stack.classList.toggle('is-exploded', isExploded);
-        toggleBtn.setAttribute('aria-pressed', String(isExploded));
-        toggleBtn.textContent = isExploded
-          ? 'Satukan Lapisan (Assembled)'
-          : 'Urai Lapisan (Exploded View)';
+        const current = parseFloat(zone.style.getPropertyValue('--explode-progress')) || 0;
+        const nextVal = current >= 0.5 ? 0 : 1;
+        manualOverride = nextVal;
+        stack.classList.add('is-manual-snap');
+        layerBtns.forEach((b) => b.classList.add('is-manual-snap'));
+        callouts.forEach((c) => c.classList.add('is-manual-snap'));
+        applyProgress(nextVal);
       });
     }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', computeScrollProgress, { passive: true });
 
     selectLayer(1);
+    computeScrollProgress();
   }
 
-  function initSpotlightSection() {
-    const section = document.getElementById('keunggulan');
-    const grid = document.getElementById('spotlight-grid');
-    if (!section || !grid) return;
+  /* =========================================================
+     6. MAGNETIC TYPE INTERACTIVE DISPLAY (Tentang Page)
+  ========================================================= */
+  function initMagneticType() {
+    const stage = document.getElementById('magnetic-type-stage');
+    const target = document.getElementById('magnetic-type-target');
+    if (!stage || !target) return;
 
-    ADVANTAGES.forEach((text, idx) => {
-      const card = document.createElement('div');
-      card.className = 'spotlight-card';
+    const rawText = target.dataset.magneticText || target.textContent.trim();
+    target.textContent = '';
 
-      const num = document.createElement('span');
-      num.className = 'spotlight-num font-mono-code';
-      num.textContent = String(idx + 1).padStart(2, '0');
+    const srSpan = document.createElement('span');
+    srSpan.className = 'sr-only';
+    srSpan.textContent = rawText;
+    target.appendChild(srSpan);
 
-      const p = document.createElement('p');
-      p.textContent = text;
+    const visualWrap = document.createElement('span');
+    visualWrap.setAttribute('aria-hidden', 'true');
 
-      card.appendChild(num);
-      card.appendChild(p);
-      grid.appendChild(card);
+    const glyphs = [];
+    const words = rawText.split(/\s+/);
+
+    words.forEach((word) => {
+      const wordEl = document.createElement('span');
+      wordEl.className = 'mag-word';
+
+      word.split('').forEach((ch) => {
+        const charEl = document.createElement('span');
+        charEl.className = 'mag-char';
+        charEl.textContent = ch;
+        wordEl.appendChild(charEl);
+        glyphs.push({
+          el: charEl,
+          cx: 0,
+          cy: 0,
+          tx: 0,
+          ty: 0,
+          x: 0,
+          y: 0,
+          scale: 1,
+          targetScale: 1,
+          rot: 0,
+          targetRot: 0,
+        });
+      });
+
+      visualWrap.appendChild(wordEl);
     });
 
-    if (!reducedMotion) {
-      section.addEventListener('pointermove', (event) => {
-        const rect = section.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        section.style.setProperty('--spotlight-x', `${x.toFixed(1)}%`);
-        section.style.setProperty('--spotlight-y', `${y.toFixed(1)}%`);
+    target.appendChild(visualWrap);
+
+    if (reducedMotion || coarsePointer) return;
+
+    const RADIUS = 145;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let pointerInside = false;
+    let raf = 0;
+
+    const measureCenters = () => {
+      const stageRect = stage.getBoundingClientRect();
+      glyphs.forEach((g) => {
+        const r = g.el.getBoundingClientRect();
+        g.cx = r.left - stageRect.left + r.width / 2;
+        g.cy = r.top - stageRect.top + r.height / 2;
       });
+    };
+
+    const tick = () => {
+      raf = 0;
+      let stillMoving = false;
+
+      glyphs.forEach((g) => {
+        if (pointerInside) {
+          const dx = pointerX - g.cx;
+          const dy = pointerY - g.cy;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < RADIUS) {
+            const strength = 1 - dist / RADIUS;
+            const eased = strength * strength;
+            g.tx = dx * eased * 0.34;
+            g.ty = dy * eased * 0.42 - eased * 6;
+            g.targetScale = 1 + eased * 0.24;
+            g.targetRot = Math.max(-10, Math.min(10, dx * eased * 0.09));
+            g.el.classList.toggle('is-pulled', strength > 0.28);
+          } else {
+            g.tx = 0;
+            g.ty = 0;
+            g.targetScale = 1;
+            g.targetRot = 0;
+            g.el.classList.remove('is-pulled');
+          }
+        } else {
+          g.tx = 0;
+          g.ty = 0;
+          g.targetScale = 1;
+          g.targetRot = 0;
+          g.el.classList.remove('is-pulled');
+        }
+
+        g.x += (g.tx - g.x) * 0.2;
+        g.y += (g.ty - g.y) * 0.2;
+        g.scale += (g.targetScale - g.scale) * 0.2;
+        g.rot += (g.targetRot - g.rot) * 0.2;
+
+        g.el.style.transform = `translate3d(${g.x.toFixed(2)}px, ${g.y.toFixed(2)}px, 0) scale(${g.scale.toFixed(3)}) rotate(${g.rot.toFixed(2)}deg)`;
+
+        if (
+          Math.abs(g.tx - g.x) > 0.08 ||
+          Math.abs(g.ty - g.y) > 0.08 ||
+          Math.abs(g.targetScale - g.scale) > 0.005
+        ) {
+          stillMoving = true;
+        }
+      });
+
+      if (stillMoving || pointerInside) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const startTick = () => {
+      if (!raf) raf = window.requestAnimationFrame(tick);
+    };
+
+    measureCenters();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureCenters);
     }
+
+    stage.addEventListener('pointerenter', () => {
+      measureCenters();
+      pointerInside = true;
+      startTick();
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      const rect = stage.getBoundingClientRect();
+      pointerX = event.clientX - rect.left;
+      pointerY = event.clientY - rect.top;
+      stage.style.setProperty('--mag-x', `${pointerX.toFixed(1)}px`);
+      stage.style.setProperty('--mag-y', `${pointerY.toFixed(1)}px`);
+      pointerInside = true;
+      startTick();
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      pointerInside = false;
+      startTick();
+    });
+
+    window.addEventListener('resize', measureCenters, { passive: true });
   }
 
+  /* =========================================================
+     7. FAQ ACCORDION (Mitra Page)
+  ========================================================= */
   function initFaqAccordion() {
     const accordion = document.getElementById('faq-accordion');
     if (!accordion) return;
@@ -397,6 +876,9 @@
     });
   }
 
+  /* =========================================================
+     8. NEWSROOM (Shared between Beranda Preview & Berita Page)
+  ========================================================= */
   function initNewsroom() {
     const grid = document.getElementById('news-grid');
     const emptyBox = document.getElementById('news-empty');
@@ -530,6 +1012,9 @@
     renderNews(activeFilter, searchQuery);
   }
 
+  /* =========================================================
+     9. WHATSAPP TEMPLATES & CONTACT FORM (Kontak Page)
+  ========================================================= */
   function initWhatsappTemplates() {
     const textarea = document.getElementById('wa-message');
     const templateBtns = Array.from(document.querySelectorAll('.js-wa-tpl'));
@@ -626,7 +1111,7 @@
   }
 
   function initFloatingWhatsappVisibility() {
-    const hero = document.getElementById('beranda');
+    const hero = document.querySelector('#beranda, .page-hero');
     const floatBtn = document.querySelector('.wa-floating');
     if (!hero || !floatBtn) return;
 
@@ -636,17 +1121,19 @@
           floatBtn.classList.toggle('is-visible', !entry.isIntersecting);
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     observer.observe(hero);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initPageTransitions();
+    initActivePageNav();
     initMobileMenu();
-    initSectionNavObserver();
     initSplitFlap();
-    initExplodedView();
     initSpotlightSection();
+    initExplodedView();
+    initMagneticType();
     initFaqAccordion();
     initNewsroom();
     initWhatsappTemplates();

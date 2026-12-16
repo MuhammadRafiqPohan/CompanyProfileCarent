@@ -20,7 +20,6 @@
     const img = document.querySelector(".particle-source-image");
 
     if (!canvas || !img) {
-      console.warn("[Carent] Particle elements tidak ditemukan.");
       return;
     }
 
@@ -354,7 +353,6 @@
     ];
 
     if (!scene || !layers.length) {
-      console.warn("[Carent] Elemen Parallax tidak ditemukan.");
       return;
     }
 

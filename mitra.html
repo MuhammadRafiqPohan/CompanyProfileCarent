@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#035528" />
+    <title>Gabung Jadi Mitra Rental | Carent (PT Dwide Cipta Digital)</title>
+    <meta
+      name="description"
+      content="Alur pendaftaran resmi Mitra Rental & UMKM Carent, persyaratan armada modern dan terawat, akses Aplikasi Mitra, serta tanya jawab kemitraan."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+
+  <body data-page="mitra">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Beranda Carent">
+          <img
+            src="images/Carent%20Logo%20with%20Chauffeur%20Emblem%20(1).png"
+            alt="Logo Carent Antar Jemput Tuan"
+            width="1983"
+            height="793"
+            class="brand-logo"
+          />
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="desktop-nav">
+          <a href="index.html" class="nav-link" data-nav="beranda">Beranda</a>
+          <a href="tentang.html" class="nav-link" data-nav="tentang">Tentang</a>
+          <a href="layanan.html" class="nav-link" data-nav="layanan">Produk &amp; Layanan</a>
+          <a href="legalitas.html" class="nav-link" data-nav="legalitas">Legalitas</a>
+          <a href="mitra.html" class="nav-link" data-nav="mitra">Gabung Jadi Mitra</a>
+          <a href="roadmap.html" class="nav-link" data-nav="roadmap">Roadmap</a>
+          <a href="berita.html" class="nav-link" data-nav="berita">Berita</a>
+          <a href="kontak.html" class="nav-link" data-nav="kontak">Kontak</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://wa.me/6281350942249?text=Halo%20Tim%20Carent%20(PT%20Dwide%20Cipta%20Digital)%2C%20saya%20ingin%20mendapatkan%20informasi%20mengenai%20layanan%20dan%20kemitraan%20marketplace%20Carent."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-carent-gold header-wa-btn js-wa-link"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.45 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+              />
+            </svg>
+            <span>Hubungi Kami</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-trigger"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="btn-carent-outline mobile-menu-btn"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path id="menu-icon-bars" d="M3 6h14M3 10h14M3 14h14" />
+              <path id="menu-icon-close" d="M5 5l10 10M15 5L5 15" class="is-hidden" />
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav-wrap is-hidden">
+        <nav aria-label="Navigasi Seluler" class="mobile-drawer">
+          <a href="index.html" class="nav-link js-mobile-link" data-nav="beranda">Beranda</a>
+          <a href="tentang.html" class="nav-link js-mobile-link" data-nav="tentang">Tentang Perusahaan</a>
+          <a href="layanan.html" class="nav-link js-mobile-link" data-nav="layanan">Produk &amp; Layanan</a>
+          <a href="legalitas.html" class="nav-link js-mobile-link" data-nav="legalitas">Legalitas Perusahaan</a>
+          <a href="mitra.html" class="nav-link js-mobile-link" data-nav="mitra">Gabung Jadi Mitra</a>
+          <a href="roadmap.html" class="nav-link js-mobile-link" data-nav="roadmap">Roadmap Perusahaan</a>
+          <a href="berita.html" class="nav-link js-mobile-link" data-nav="berita">Berita &amp; Informasi</a>
+          <a href="kontak.html" class="nav-link js-mobile-link" data-nav="kontak">Kontak &amp; Lokasi</a>
+          <div class="mobile-drawer-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.jang.rental"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-carent-gold btn-full"
+            >
+              Unduh Aplikasi di Play Store
+            </a>
+            <a
+              href="https://wa.me/6281350942249?text=Halo%20Tim%20Carent%20(PT%20Dwide%20Cipta%20Digital)%2C%20saya%20ingin%20mendapatkan%20informasi%20mengenai%20layanan%20dan%20kemitraan%20marketplace%20Carent."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-carent-primary btn-full js-wa-link"
+            >
+              Hubungi Kami via WhatsApp
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero page-hero-gold">
+        <div class="container">
+          <nav class="page-breadcrumb" aria-label="Jejak halaman">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Gabung Jadi Mitra</span>
+          </nav>
+
+          <p class="section-kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span>Kemitraan Rental Mobil &amp; UMKM</span>
+          </p>
+
+          <h1 class="page-hero-title">
+            Kembangkan jangkauan usaha rental mobil Anda bersama ekosistem digital Carent.
+          </h1>
+          <p class="page-hero-lead">
+            Terbuka bagi pemilik kendaraan maupun pelaku usaha rental skala kecil (UMKM), menengah, dan besar yang mengutamakan armada modern dan terawat.
+          </p>
+        </div>
+      </section>
+
+      <section id="mitra" class="section-band section-gold">
+        <div class="container">
+          <div class="mitra-layout">
+            <div class="mitra-card mitra-card-dark">
+              <p class="mitra-eyebrow">Alur Pendaftaran Mitra Resmi</p>
+              <h2 class="font-serif-display" style="font-size: 1.55rem; margin-bottom: 0.5rem; color: #ffffff;">
+                Tiga tahap menuju aktivasi Aplikasi Mitra
+              </h2>
+              <p style="margin-bottom: 0; font-size: 0.9rem; color: var(--ink-on-dark-muted);">
+                Calon mitra mendaftar langsung melalui Admin Mitra Carent agar kelengkapan unit dan legalitas terverifikasi sebelum akun diaktifkan.
+              </p>
+
+              <ol class="mitra-steps">
+                <li class="mitra-step">
+                  <span class="step-badge step-badge-gold font-mono-code">1</span>
+                  <div>
+                    <strong>Hubungi Admin Mitra via WhatsApp</strong>
+                    <span>Tekan tombol WhatsApp di bawah; pesan awal pendaftaran mitra sudah terisi otomatis.</span>
+                  </div>
+                </li>
+                <li class="mitra-step">
+                  <span class="step-badge step-badge-gold font-mono-code">2</span>
+                  <div>
+                    <strong>Pengisian Formulir &amp; Verifikasi</strong>
+                    <span>Admin mengirimkan formulir pendaftaran mitra dan memverifikasi kelayakan unit kendaraan.</span>
+                  </div>
+                </li>
+                <li class="mitra-step">
+                  <span class="step-badge step-badge-gold font-mono-code">3</span>
+                  <div>
+                    <strong>Penerimaan Akses Aplikasi Mitra</strong>
+                    <span>Tim Carent mengirimkan email serta kata sandi login untuk mengoperasikan Aplikasi Mitra Carent.</span>
+                  </div>
+                </li>
+              </ol>
+
+              <a
+                href="https://wa.me/6281350942249?text=Halo%20Admin%20Mitra%20Carent%20(PT%20Dwide%20Cipta%20Digital)%2C%20saya%20pemilik%20armada%2Fusaha%20rental%20mobil%20dan%20ingin%20mendaftar%20sebagai%20Mitra%20Carent.%20Mohon%20kirimkan%20formulir%20pendaftarannya."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-carent-gold btn-full"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.45 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+                  />
+                </svg>
+                <span>Hubungi Admin Mitra via WhatsApp</span>
+              </a>
+
+              <div class="mitra-app-box">
+                <h3>Akses Aplikasi Mitra Carent</h3>
+                <p>
+                  Unduhan dan kredensial login Aplikasi Mitra diberikan khusus kepada mitra yang telah lolos verifikasi admin melalui WhatsApp resmi Carent.
+                </p>
+              </div>
+            </div>
+
+            <div class="mitra-card">
+              <p class="mitra-eyebrow">Syarat Dasar &amp; Pertanyaan Umum</p>
+              <h2 class="font-serif-display" style="font-size: 1.55rem; margin-bottom: 0.65rem; color: #ffffff;">
+                Keuntungan, syarat kemitraan, dan FAQ
+              </h2>
+              <ul class="check-list" style="margin-top: 0; border-top: 0; padding-top: 0; margin-bottom: 1.4rem;">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#F5D96B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+                  <span>Memiliki kendaraan roda empat modern, terawat, serta dokumen kendaraan yang sah.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#F5D96B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+                  <span>Bersedia menjaga standar pelayanan ramah, profesional, dan keamanan penumpang.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#F5D96B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+                  <span>Memperoleh pesanan digital terstruktur dengan model kemitraan berbasis komisi per transaksi berhasil.</span>
+                </li>
+              </ul>
+
+              <div class="faq-list" id="faq-accordion">
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                    <span>Apakah Carent memiliki armada mobil sendiri?</span>
+                    <span class="faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5" /></svg>
+                    </span>
+                  </button>
+                  <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                    Tidak. Carent adalah penyedia platform marketplace digital (aplikator) yang mempertemukan pelanggan dengan mitra rental kendaraan terpercaya.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                    <span>Bagaimana penetapan harga sewa di platform Carent?</span>
+                    <span class="faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5" /></svg>
+                    </span>
+                  </button>
+                  <div class="faq-panel is-hidden" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                    Harga sewa ditentukan oleh mitra rental berdasarkan jenis unit dan durasi pemakaian (harian atau per jam), lalu ditampilkan secara jelas di aplikasi sebelum pelanggan memesan.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                    <span>Siapa saja yang dapat bergabung sebagai Mitra Carent?</span>
+                    <span class="faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5" /></svg>
+                    </span>
+                  </button>
+                  <div class="faq-panel is-hidden" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                    Pelaku usaha rental mobil skala kecil (UMKM), menengah, hingga besar, serta pemilik mobil dengan unit modern yang terawat dan legalitas lengkap.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                    <span>Bagaimana cara mendapatkan akun login Aplikasi Mitra?</span>
+                    <span class="faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5" /></svg>
+                    </span>
+                  </button>
+                  <div class="faq-panel is-hidden" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                    Hubungi Admin Mitra lewat tombol WhatsApp di halaman ini. Setelah Anda mengisi formulir pendaftaran dan unit lolos verifikasi, tim Carent akan mengirimkan email dan kata sandi login aplikasi mitra.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo-pill-plate">
+              <img
+                src="images/Carent%20Logo%20with%20Chauffeur%20Emblem%20(1).png"
+                alt="Logo Carent"
+                width="1983"
+                height="793"
+                loading="lazy"
+              />
+            </div>
+            <p style="margin-top: 1rem; margin-bottom: 0; max-width: 36ch; font-size: 0.9rem; color: var(--ink-on-dark-muted);">
+              PT Dwide Cipta Digital. Platform marketplace digital perantara penyewaan kendaraan roda empat yang menghubungkan mitra rental dan pelanggan di Indonesia.
+            </p>
+          </div>
+
+          <div>
+            <p class="footer-heading">Halaman Resmi</p>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda &amp; Lima Pilar Keunggulan</a></li>
+              <li><a href="tentang.html">Tentang &amp; Sejarah Perusahaan</a></li>
+              <li><a href="layanan.html">Produk, Layanan &amp; Arsitektur</a></li>
+              <li><a href="legalitas.html">Legalitas Perusahaan</a></li>
+              <li><a href="mitra.html">Gabung Jadi Mitra</a></li>
+              <li><a href="roadmap.html">Roadmap Pengembangan</a></li>
+              <li><a href="berita.html">Berita &amp; Informasi</a></li>
+              <li><a href="kontak.html">Kontak &amp; Unduh Aplikasi</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-heading">Kantor &amp; Kanal Resmi</p>
+            <address style="font-style: normal; font-size: 0.9rem; color: var(--ink-on-dark-muted); margin-bottom: 0.85rem;">
+              Jl. Paus Gang Teri No. 13, Kel. Tangkerang Barat, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28282
+            </address>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.9rem;">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.jang.rental"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-inline-link"
+                style="color: var(--carent-gold-bright); font-weight: 700;"
+              >
+                Google Play Store
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://wa.me/6281350942249?text=Halo%20Tim%20Carent%20(PT%20Dwide%20Cipta%20Digital)%2C%20saya%20ingin%20mendapatkan%20informasi%20mengenai%20layanan%20dan%20kemitraan%20marketplace%20Carent."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-inline-link js-wa-link"
+                style="color: var(--carent-gold-bright); font-weight: 700;"
+              >
+                WhatsApp 0813-5094-2249
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p style="margin-bottom: 0;">&copy; 2026 PT Dwide Cipta Digital (Carent). NIB 0306260079236.</p>
+          <a href="#main-content" class="footer-inline-link" style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--carent-gold-bright); font-weight: 700;">
+            <span>Kembali ke atas</span>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 15.5v-11M4.5 10L10 4.5 15.5 10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/6281350942249?text=Halo%20Tim%20Carent%20(PT%20Dwide%20Cipta%20Digital)%2C%20saya%20ingin%20mendapatkan%20informasi%20mengenai%20layanan%20dan%20kemitraan%20marketplace%20Carent."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hubungi Kami melalui WhatsApp"
+      class="wa-floating js-wa-link"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.45 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+        />
+      </svg>
+      <span>Hubungi Kami</span>
+    </a>
+  </body>
+</html>
